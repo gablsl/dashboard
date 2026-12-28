@@ -1,8 +1,37 @@
 # Opens pull requests for updates, because every version here is pinned
 version: 2
 updates:
-  - { package-ecosystem: gradle, directory: /api, schedule: { interval: monthly } }
-  - { package-ecosystem: npm, directory: /web, schedule: { interval: monthly } }
-  - { package-ecosystem: docker, directories: [/api, /web], schedule: { interval: monthly } }
-  - { package-ecosystem: docker-compose, directory: /, schedule: { interval: monthly } }
-  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }
+  - package-ecosystem: gradle
+    directory: /api
+    schedule: { interval: monthly }
+    groups:
+      # The Kotlin plugins must always have the same version
+      kotlin: { patterns: ["org.jetbrains.kotlin*"] }
+
+  - package-ecosystem: npm
+    directory: /web
+    schedule: { interval: monthly }
+    groups:
+      minor-and-patch: { update-types: [minor, patch] }
+    ignore:
+      # Must match the Node.js version
+      - { dependency-name: "@types/node", update-types: ["version-update:semver-major"] }
+      # Wait until Next.js and its lint rules support the next one
+      - { dependency-name: typescript, update-types: ["version-update:semver-major"] }
+
+  # Java, Node.js and PostgreSQL: we choose the major version ourselves
+  - package-ecosystem: docker
+    directories: [/api, /web]
+    schedule: { interval: monthly }
+    ignore:
+      - { dependency-name: "*", update-types: ["version-update:semver-major"] }
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: monthly }
+    ignore:
+      - { dependency-name: "*", update-types: ["version-update:semver-major"] }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }

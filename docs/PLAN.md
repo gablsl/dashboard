@@ -111,7 +111,7 @@ Each step is about one 50-minute practice block (20:00 to 20:50). These are esti
 - [x] **3. API Dockerfile.** Multi-stage, non-root user, health check. _Done when:_ it runs healthy under 512 MB.
 - [x] **4. Web skeleton.** A page that shows the API status through the `/api/*` proxy. _Done when:_ it shows both "online" and "offline" correctly.
 - [x] **5. Full Compose.** Web Dockerfile, start order, ports on `127.0.0.1`. _Done when:_ a fresh clone runs with `.env` and `docker compose up`.
-- [ ] **6. CI.** GitHub Actions runs all tests. _Done when:_ a broken test makes the check fail.
+- [x] **6. CI.** GitHub Actions runs all tests. _Done when:_ a broken test makes the check fail.
 
 ### Phase 2: Study logic (SOLID, TDD, SQL)
 
