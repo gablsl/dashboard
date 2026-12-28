@@ -8,12 +8,12 @@ A junior developer who knows Next.js and TypeScript and is moving to backend wit
 
 ## How to work
 
-- Do **one step** from `docs/PLAN.md` at a time, then stop.
+- Do **one step** from `docs/PLAN.md` at a time, with a commit for each. Continue to the next one without waiting, unless it needs a decision or an action from the user.
 - Start a step by explaining its goal, the new concepts and the main choice, with its trade-off.
 - Test first: write or agree on a failing test before the implementation.
-- **In `api/`, the user writes the code.** Explain, give hints, show small examples and review. Write the full implementation only when the user asks for it.
-- In `web/`, Docker and CI, you may write the code. Explain what is new.
-- After a step, ask one or two short questions to check understanding.
+- You write the code, in every folder. Explain briefly what is new.
+- Do not ask quiz questions after a step.
+- Design choices are yours, within `docs/DESIGN.md`.
 - Tick the step in `docs/PLAN.md` only when its "Done when" is true and you ran the check.
 - If the plan looks wrong, say so. Do not change direction silently.
 - Section 8 of the plan lists open decisions. Ask before you reach them.
