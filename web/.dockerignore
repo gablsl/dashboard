@@ -1,0 +1,9 @@
+# Ignore everything, then allow only what the build needs
+*
+!package.json
+!package-lock.json
+!next.config.ts
+!tsconfig.json
+!src/
+**/*.test.ts
+**/*.test.tsx

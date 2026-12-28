@@ -3,6 +3,7 @@ name: athena
 services:
   db:
     image: postgres:18.7
+    restart: unless-stopped
     environment:
       # ":?" stops Compose with a clear error if the variable is missing
       POSTGRES_DB: ${POSTGRES_DB:?set it in .env}
@@ -11,18 +12,60 @@ services:
     ports:
       # 127.0.0.1 keeps other devices on the network out
       - "127.0.0.1:5432:5432"
+    networks: [backend]
     volumes:
       # Since version 18 the image uses this path, not /var/lib/postgresql/data
       - db-data:/var/lib/postgresql
+    security_opt: ["no-new-privileges:true"]
     healthcheck:
       # "-h 127.0.0.1" matters: during first setup, a temporary server answers
       # only on the local socket, and must not count as healthy.
       # "$$" passes a "$" to the container instead of Compose reading it.
       test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
-      interval: 5s
+      interval: 10s
       timeout: 3s
-      retries: 10
-      start_period: 30s
+      retries: 3
+      start_period: 60s
+      start_interval: 1s
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    networks: [backend, frontend]
+    mem_limit: 512m
+    # The container cannot change its own files or gain permissions
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      # Read on each request, so the image does not need a new build to change it
+      API_URL: http://api:8080
+    ports:
+      - "127.0.0.1:3000:3000"
+    # Not in "backend", so the web cannot reach the database
+    networks: [frontend]
+    mem_limit: 512m
+    read_only: true
+    tmpfs: [/tmp, /app/.next/cache]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  backend:
+  frontend:
 
 volumes:
   db-data:
