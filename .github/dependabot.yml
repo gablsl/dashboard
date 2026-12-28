@@ -1,0 +1,8 @@
+# Opens pull requests for updates, because every version here is pinned
+version: 2
+updates:
+  - { package-ecosystem: gradle, directory: /api, schedule: { interval: monthly } }
+  - { package-ecosystem: npm, directory: /web, schedule: { interval: monthly } }
+  - { package-ecosystem: docker, directories: [/api, /web], schedule: { interval: monthly } }
+  - { package-ecosystem: docker-compose, directory: /, schedule: { interval: monthly } }
+  - { package-ecosystem: github-actions, directory: /, schedule: { interval: monthly } }

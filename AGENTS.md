@@ -34,6 +34,7 @@ Update this table as the project grows.
 | Database only  | `docker compose up db`     |
 | API tests      | `cd api && ./gradlew test` |
 | Web tests      | `cd web && npm test`       |
+| Browser tests  | `cd web && npm run e2e`    |
 
 `docker compose down -v` deletes the database. Never run it without asking.
 
