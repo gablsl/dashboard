@@ -1,5 +1,6 @@
 package dev.athena.study
 
+import dev.athena.LoggedInOwner
 import dev.athena.TestcontainersConfiguration
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
@@ -25,7 +26,7 @@ import kotlin.test.assertEquals
 /** Not @Transactional, because one test needs many real transactions at the same time. */
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfiguration::class, StudySessionApiTest.MondayNight::class)
+@Import(TestcontainersConfiguration::class, LoggedInOwner::class, StudySessionApiTest.MondayNight::class)
 class StudySessionApiTest(@Autowired private val mvc: MockMvc, @Autowired private val db: JdbcClient) {
 
 	@TestConfiguration

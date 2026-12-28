@@ -17,7 +17,7 @@ Not covered: someone who already controls this computer.
 
 - Read `git diff --staged` and look for passwords, tokens and real personal data.
 - Check that new ports use `127.0.0.1`.
-- Check that new routes are closed by default (from step 14).
+- Every new route is closed by default. If one must be open, add it to `SecurityConfiguration` and `ClosedByDefaultTest`.
 
 ## If a secret leaks
 

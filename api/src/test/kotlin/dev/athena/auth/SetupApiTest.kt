@@ -41,6 +41,12 @@ class SetupApiTest(@Autowired private val mvc: MockMvc, @Autowired private val d
 		db.sql("delete from app_user where email <> 'development@localhost' and password_hash = 'no-login'").update()
 		db.sql("update app_user set email = 'development@localhost', password_hash = 'no-login', timezone = 'America/Sao_Paulo'")
 			.update()
+		db.sql(
+			"""
+			insert into app_user (email, password_hash, timezone)
+			select 'development@localhost', 'no-login', 'America/Sao_Paulo' where not exists (select 1 from app_user)
+			""",
+		).update()
 	}
 
 	@Test
@@ -78,7 +84,16 @@ class SetupApiTest(@Autowired private val mvc: MockMvc, @Autowired private val d
 		signUp()
 
 		assertEquals(before, db.sql("select id from app_user").query(Long::class.java).single())
-		mvc.get("/api/study/blocks").andExpect { status { isOk() } }
+	}
+
+	@Test
+	fun `works on a new installation without any user`() {
+		db.sql("delete from app_user").update()
+		assertOpen(true)
+
+		assertEquals(201, signUp())
+
+		assertEquals(listOf("owner@example.com"), emails())
 	}
 
 	@Test

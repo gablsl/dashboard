@@ -41,6 +41,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
       # Limited user, for everything else
       API_DB_PASSWORD: ${API_DB_PASSWORD:?set it in .env}
+      JWT_SECRET: ${JWT_SECRET:?set it in .env}
     ports:
       - "127.0.0.1:${API_PORT:-8080}:8080"
     networks: [backend, frontend]

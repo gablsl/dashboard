@@ -1,46 +1,29 @@
 package dev.athena.study
 
+import dev.athena.LoggedInOwner
+import dev.athena.MovableClock
 import dev.athena.TestcontainersConfiguration
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.context.SpringBootTest
-import org.springframework.boot.test.context.TestConfiguration
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
-import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Import
-import org.springframework.context.annotation.Primary
 import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.test.web.servlet.MockMvc
 import org.springframework.test.web.servlet.get
 import org.springframework.transaction.annotation.Transactional
-import java.time.Clock
 import java.time.Instant
-import java.time.ZoneId
-import java.time.ZoneOffset.UTC
 
 /** The user studied on Monday 21 and did not study on Tuesday 22 December 2026. */
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-@Import(TestcontainersConfiguration::class, StreakApiTest.ClockForTest::class)
+@Import(TestcontainersConfiguration::class, LoggedInOwner::class, MovableClock.Configuration::class)
 class StreakApiTest(
 	@Autowired private val mvc: MockMvc,
 	@Autowired private val db: JdbcClient,
 	@Autowired private val clock: MovableClock,
 ) {
-
-	class MovableClock(var now: Instant = Instant.EPOCH) : Clock() {
-		override fun instant() = now
-		override fun getZone() = UTC
-		override fun withZone(zone: ZoneId): Clock = fixed(now, zone)
-	}
-
-	@TestConfiguration
-	class ClockForTest {
-		@Bean
-		@Primary
-		fun movableClock() = MovableClock()
-	}
 
 	@Test
 	fun `at 23h59 on Tuesday, local time, the streak is still there`() {

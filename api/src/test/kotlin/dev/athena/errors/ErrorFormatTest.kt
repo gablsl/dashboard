@@ -5,6 +5,7 @@ import org.junit.jupiter.api.extension.ExtendWith
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.test.system.CapturedOutput
 import org.springframework.boot.test.system.OutputCaptureExtension
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest
 import org.springframework.context.annotation.Import
 import org.springframework.http.MediaType.APPLICATION_JSON
@@ -25,6 +26,7 @@ import kotlin.test.assertFalse
 
 /** Every error has the same format and never shows how the API works inside. */
 @WebMvcTest(ErrorFormatTest.ExampleController::class)
+@AutoConfigureMockMvc(addFilters = false) // without the login, which has its own tests
 @Import(ErrorFormatTest.ExampleController::class)
 @ExtendWith(OutputCaptureExtension::class)
 class ErrorFormatTest(@Autowired private val mvc: MockMvc) {

@@ -11,4 +11,6 @@ class PasswordTooLong : AuthRuleException("The password is too long. Use at most
 
 class UnknownTimezone : AuthRuleException("Unknown time zone")
 
+class WrongEmailOrPassword : AuthRuleException("Wrong email or password")
+
 class SetupClosed : AuthRuleException("Athena already has an account")

@@ -24,12 +24,14 @@ dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
 	implementation("org.springframework.boot:spring-boot-starter-webmvc")
 	implementation("org.flywaydb:flyway-database-postgresql")
-	implementation("org.springframework.security:spring-security-crypto")
+	implementation("org.springframework.boot:spring-boot-starter-security")
+	implementation("org.springframework.security:spring-security-oauth2-jose")
 	implementation("org.jetbrains.kotlin:kotlin-reflect")
 	implementation("tools.jackson.module:jackson-module-kotlin")
 	runtimeOnly("org.postgresql:postgresql")
 	testImplementation("org.springframework.boot:spring-boot-starter-flyway-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-jdbc-test")
+	testImplementation("org.springframework.boot:spring-boot-starter-security-test")
 	testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
 	testImplementation("org.springframework.boot:spring-boot-testcontainers")
 	testImplementation("org.jetbrains.kotlin:kotlin-test-junit5")
@@ -49,6 +51,7 @@ tasks.withType<Test> {
 	// Safety net: a test that forgets Testcontainers fails, instead of using your real database
 	environment("SPRING_DATASOURCE_URL", "jdbc:postgresql://use-testcontainers.invalid/none")
 	environment("API_DB_PASSWORD", "test-api-password")
+	environment("JWT_SECRET", "test-secret-test-secret-test-secret")
 	// Always the real PostgreSQL from Testcontainers, never a built-in replacement
 	environment("SPRING_TEST_DATABASE_REPLACE", "none")
 }

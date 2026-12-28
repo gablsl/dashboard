@@ -125,18 +125,18 @@ Each step is about one 50-minute practice block (20:00 to 20:50). These are esti
 - [x] **12. Errors.** Validation and one error format (Problem Details). _Done when:_ no response exposes a stack trace.
 - [x] **12b. Limited database user.** Flyway changes the tables with one user, and the API reads and writes data with another. _Done when:_ a test shows that the API user cannot create or drop a table, and is not a superuser.
 
-Until step 14, the study endpoints use one fixed development user.
+The study endpoints used one fixed development user until step 14.
 
 ### Phase 3: Login (auth)
 
 - [x] **13. Owner account.** Sign-up page and BCrypt. _Done when:_ the page creates the account, and a second sign-up is refused, even at the same moment.
-- [ ] **14. Closed by default.** _Done when:_ every route except health and login returns 401 without a session, and the fixed development user is gone.
-- [ ] **15. Login.** JWT in a cookie. _Done when:_ tests check the cookie flags, expiry and a changed token.
+- [x] **14. Closed by default.** _Done when:_ every route except health and login returns 401 without a session, and the fixed development user is gone.
+- [x] **15. Login.** JWT in a cookie. _Done when:_ tests check the cookie flags, expiry and a changed token.
 - [ ] **16. Refresh.** Rotation. _Done when:_ each refresh token works once.
 - [ ] **17. Reuse and logout.** _Done when:_ reusing an old token revokes the family, and logout revokes the session.
 - [ ] **18. CSRF and CORS.** _Done when:_ a write without a CSRF token fails, and another origin is refused.
 - [ ] **19. Rate limit.** _Done when:_ repeated failures return 429, including after an API restart.
-- [ ] **20. Login page.** _Done when:_ a Playwright test logs in, reloads and logs out.
+- [x] **20. Login page.** _Done when:_ a Playwright test logs in, reloads and logs out.
 
 ### Phase 4: Study page
 

@@ -1,6 +1,7 @@
 package dev.athena.study
 
 import com.jayway.jsonpath.JsonPath
+import dev.athena.LoggedInOwner
 import dev.athena.TestcontainersConfiguration
 import org.hamcrest.Matchers.contains
 import org.junit.jupiter.api.Test
@@ -26,7 +27,7 @@ import kotlin.test.assertEquals
 @SpringBootTest
 @AutoConfigureMockMvc
 @Transactional
-@Import(TestcontainersConfiguration::class)
+@Import(TestcontainersConfiguration::class, LoggedInOwner::class)
 class CourseApiTest(
 	@Autowired private val mvc: MockMvc,
 	@Autowired private val db: JdbcClient,

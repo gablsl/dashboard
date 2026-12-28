@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { redirect } from "next/navigation";
-import { readSetupOpen } from "@/server/api";
+import { requirePage } from "@/server/api";
 import styles from "../page.module.css";
 import { SignUp } from "./sign-up";
 
 export const metadata: Metadata = { title: "Create your account" };
 
 export default async function SetupPage() {
-  if ((await readSetupOpen()) === false) redirect("/");
+  await requirePage("/setup");
 
   return (
     <main className={styles.page}>
