@@ -121,7 +121,7 @@ Each step is about one 50-minute practice block (20:00 to 20:50). These are esti
 - [x] **10. Complete a session.** _Done when:_ completing the same block twice in a day creates one session.
 - [x] **10b. Courses and modules in the API.** Save them, start and finish a module, and link a block to a course. _Done when:_ a completed block saves the module in progress of its course.
 - [x] **11. Streak.** Pure function, strict TDD. _Done when:_ tests cover no sessions, a missed weekday, weekends, today not done yet, and 23:59 against 00:01 local time.
-- [ ] **12. Errors.** Validation and one error format (Problem Details). _Done when:_ no response exposes a stack trace.
+- [x] **12. Errors.** Validation and one error format (Problem Details). _Done when:_ no response exposes a stack trace.
 - [ ] **12b. Limited database user.** Flyway changes the tables with one user, and the API reads and writes data with another. _Done when:_ a test shows that the API user cannot create or drop a table, and is not a superuser.
 
 Until step 14, the study endpoints use one fixed development user.

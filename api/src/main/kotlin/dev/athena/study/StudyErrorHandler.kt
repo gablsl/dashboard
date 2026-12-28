@@ -1,5 +1,6 @@
 package dev.athena.study
 
+import org.springframework.core.annotation.Order
 import org.springframework.http.HttpStatus.BAD_REQUEST
 import org.springframework.http.HttpStatus.CONFLICT
 import org.springframework.http.HttpStatus.NOT_FOUND
@@ -9,6 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice
 
 /** Turns a refused study rule into an HTTP error. */
 @RestControllerAdvice
+@Order(0) // before the general ErrorHandler
 class StudyErrorHandler {
 
 	@ExceptionHandler
