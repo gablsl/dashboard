@@ -17,7 +17,7 @@ class StudyErrorHandler {
 		val status = when (error) {
 			is ModuleNotFound, is BlockNotFound -> NOT_FOUND
 			is BlockEndsBeforeStart, is InvalidActivity -> BAD_REQUEST
-			is ModuleAlreadyStarted, is ModuleNotInProgress, is AnotherModuleInProgress -> CONFLICT
+			is ModuleAlreadyStarted, is ModuleNotInProgress, is AnotherModuleInProgress, is BlockNotToday -> CONFLICT
 		}
 		return ProblemDetail.forStatusAndDetail(status, error.message.orEmpty())
 	}

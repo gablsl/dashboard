@@ -1,5 +1,9 @@
 package dev.athena.study
 
+import java.time.DayOfWeek
+import java.time.format.TextStyle
+import java.util.Locale
+
 /** A study rule refused the action. "Sealed" means that all the cases are in this file. */
 sealed class StudyRuleException(message: String) : RuntimeException(message)
 
@@ -16,3 +20,6 @@ class BlockNotFound(blockId: Long) : StudyRuleException("Block $blockId does not
 class BlockEndsBeforeStart : StudyRuleException("The end time must be after the start time")
 
 class InvalidActivity(maxLength: Int) : StudyRuleException("The activity must have 1 to $maxLength characters, on one line")
+
+class BlockNotToday(weekday: DayOfWeek) :
+	StudyRuleException("This block is for ${weekday.getDisplayName(TextStyle.FULL, Locale.ENGLISH)}, not for today")

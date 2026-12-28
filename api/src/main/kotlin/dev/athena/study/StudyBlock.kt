@@ -9,6 +9,7 @@ import jakarta.persistence.GenerationType
 import jakarta.persistence.Id
 import jakarta.persistence.Table
 import java.time.DayOfWeek
+import java.time.Duration
 import java.time.LocalTime
 
 /** One row of the study_block table. It never leaves the service: the API uses BlockResponse. */
@@ -33,6 +34,9 @@ class StudyBlock(val userId: Long, details: BlockDetails) {
 
 	var activity: String = details.activity
 		protected set
+
+	val minutes: Int
+		get() = Duration.between(startTime, endTime).toMinutes().toInt()
 
 	/** The only way to change a block, so the rules in BlockDetails always apply. */
 	fun change(details: BlockDetails) {
