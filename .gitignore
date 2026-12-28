@@ -1,0 +1,29 @@
+# Secrets: every .env file stays out of git, except the example
+.env
+.env.*
+!.env.example
+
+# API (Gradle, Kotlin)
+.gradle/
+.kotlin/
+build/
+
+# Web (Next.js)
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+
+# Database dumps contain personal data
+*.dump
+backups/
+
+# Editors and system
+.idea/
+*.iml
+.vscode/
+.DS_Store
+.claude/settings.local.json

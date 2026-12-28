@@ -1,0 +1,28 @@
+name: athena
+
+services:
+  db:
+    image: postgres:18.7
+    environment:
+      # ":?" stops Compose with a clear error if the variable is missing
+      POSTGRES_DB: ${POSTGRES_DB:?set it in .env}
+      POSTGRES_USER: ${POSTGRES_USER:?set it in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    ports:
+      # 127.0.0.1 keeps other devices on the network out
+      - "127.0.0.1:5432:5432"
+    volumes:
+      # Since version 18 the image uses this path, not /var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      # "-h 127.0.0.1" matters: during first setup, a temporary server answers
+      # only on the local socket, and must not count as healthy.
+      # "$$" passes a "$" to the container instead of Compose reading it.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 30s
+
+volumes:
+  db-data:
