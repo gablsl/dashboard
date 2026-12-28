@@ -10,3 +10,9 @@ class ModuleAlreadyStarted(title: String) : StudyRuleException("\"$title\" was a
 class ModuleNotInProgress(title: String) : StudyRuleException("\"$title\" is not in progress")
 
 class AnotherModuleInProgress(title: String) : StudyRuleException("Finish \"$title\" before starting another module")
+
+class BlockNotFound(blockId: Long) : StudyRuleException("Block $blockId does not exist")
+
+class BlockEndsBeforeStart : StudyRuleException("The end time must be after the start time")
+
+class InvalidActivity(maxLength: Int) : StudyRuleException("The activity must have 1 to $maxLength characters, on one line")

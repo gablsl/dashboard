@@ -95,6 +95,30 @@ class StudySchemaTest(@Autowired private val db: JdbcClient) {
 		assertRefusedBy("app_user_email_lower_case") { insertUser("Owner@example.com") }
 	}
 
+	@Test
+	fun `a block that ends before it starts is refused`() {
+		assertRefusedBy("study_block_end_after_start") { insertBlock(weekday = 1, start = "20:00", end = "19:00") }
+	}
+
+	@Test
+	fun `a weekday outside 1 to 7 is refused`() {
+		assertRefusedBy("study_block_weekday") { insertBlock(weekday = 8, start = "19:00", end = "20:00") }
+	}
+
+	private fun insertBlock(weekday: Int, start: String, end: String) {
+		db.sql(
+			"""
+			insert into study_block (user_id, weekday, start_time, end_time, activity)
+			values (:user, :weekday, :start::time, :end::time, 'Docker')
+			""",
+		)
+			.param("user", insertUser())
+			.param("weekday", weekday)
+			.param("start", start)
+			.param("end", end)
+			.update()
+	}
+
 	private var users = 0
 
 	private fun insertUser(email: String = "user${++users}@example.com"): Long =

@@ -117,10 +117,11 @@ Each step is about one 50-minute practice block (20:00 to 20:50). These are esti
 
 - [x] **7. First migration.** `app_user`, `course` and `course_module`, tested with Testcontainers. _Done when:_ the database rejects two modules in progress in one course.
 - [x] **8. Module rules.** Start and finish a module, in plain Kotlin. _Done when:_ unit tests cover valid and invalid changes.
-- [ ] **9. Study blocks.** Create, list, edit and delete weekly blocks. _Done when:_ a block that ends before it starts is rejected.
+- [x] **9. Study blocks.** Create, list, edit and delete weekly blocks. _Done when:_ a block that ends before it starts is rejected.
 - [ ] **10. Complete a session.** _Done when:_ completing the same block twice in a day creates one session.
 - [ ] **11. Streak.** Pure function, strict TDD. _Done when:_ tests cover no sessions, a missed weekday, weekends, today not done yet, and 23:59 against 00:01 local time.
 - [ ] **12. Errors.** Validation and one error format (Problem Details). _Done when:_ no response exposes a stack trace.
+- [ ] **12b. Limited database user.** Flyway changes the tables with one user, and the API reads and writes data with another. _Done when:_ a test shows that the API user cannot create or drop a table, and is not a superuser.
 
 Until step 14, the study endpoints use one fixed development user.
 
@@ -169,7 +170,7 @@ Until step 14, the study endpoints use one fixed development user.
 | Topic      | Assumption                                                                                             | Confirm before |
 | ---------- | ------------------------------------------------------------------------------------------------------ | -------------- |
 | Streak     | One completed block keeps the day. A weekend without study does not break it, and weekend study counts | Step 11        |
-| Study Room | The dashboard is the main study record. The game may connect to it later                               | Step 9         |
+| Study Room | **Confirmed on 2026-12-27:** the dashboard is the main study record. No connection with the game for now | Done           |
 
 ## 9. Later
 
