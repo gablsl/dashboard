@@ -1,0 +1,8 @@
+# Ignore everything, then allow only what the build needs.
+# This way a new secret or local file can never enter the image by mistake.
+*
+!build.gradle.kts
+!settings.gradle.kts
+!gradlew
+!gradle/
+!src/main/
