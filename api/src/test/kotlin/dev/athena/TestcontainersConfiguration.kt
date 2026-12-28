@@ -1,5 +1,7 @@
 package dev.athena
 
+import org.springframework.boot.flyway.autoconfigure.FlywayConnectionDetails
+import org.springframework.boot.jdbc.autoconfigure.JdbcConnectionDetails
 import org.springframework.boot.test.context.TestConfiguration
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection
 import org.springframework.context.annotation.Bean
@@ -13,9 +15,21 @@ import java.time.Duration
 @TestConfiguration(proxyBeanMethods = false)
 class TestcontainersConfiguration {
 
+	/** Only Flyway gets the administrator, as in production. */
 	@Bean
-	@ServiceConnection
+	@ServiceConnection(type = [FlywayConnectionDetails::class])
 	fun postgres(): PostgreSQLContainer = shared
+
+	/** The API and the test queries use the limited user, so a missing permission fails here first. */
+	@Bean
+	fun limitedUser(postgres: PostgreSQLContainer) = object : JdbcConnectionDetails {
+		override fun getJdbcUrl(): String {
+			postgres.start() // does nothing if it is already running
+			return postgres.jdbcUrl
+		}
+		override fun getUsername() = "athena_api"
+		override fun getPassword() = "test-api-password" // the same as in build.gradle.kts
+	}
 
 	private companion object {
 		// One database for all test classes. Starting one for each class is slow.

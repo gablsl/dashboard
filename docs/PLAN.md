@@ -87,7 +87,8 @@ Two ways to run it:
 
 The app is local for now, but auth is built to public standard, so going live does not mean rewriting it.
 
-- **One user, no sign-up route.** On first start, if no user exists, the API creates the owner from `OWNER_EMAIL` and `OWNER_PASSWORD`. Remove `OWNER_PASSWORD` from `.env` after that.
+- **One user.** The sign-up page works only until the first account exists, then it closes. The password is never in a file. Changed on 2026-12-27: before, the account came from `.env`. **Before going live:** create the account first, because the first visitor could take it.
+- **Two database users.** Flyway uses the administrator to change tables. The API uses `athena_api`, which can only read and write data.
 - **Passwords:** BCrypt, strength 12.
 - **Access token:** JWT, 15 minutes, in a cookie with `HttpOnly`, `Secure`, `SameSite=Lax`.
 - **Refresh token:** random value, 30 days, stored as a hash, cookie limited to `/api/auth`. It is replaced on each use. If an old one comes back, revoke its whole family.
@@ -122,13 +123,13 @@ Each step is about one 50-minute practice block (20:00 to 20:50). These are esti
 - [x] **10b. Courses and modules in the API.** Save them, start and finish a module, and link a block to a course. _Done when:_ a completed block saves the module in progress of its course.
 - [x] **11. Streak.** Pure function, strict TDD. _Done when:_ tests cover no sessions, a missed weekday, weekends, today not done yet, and 23:59 against 00:01 local time.
 - [x] **12. Errors.** Validation and one error format (Problem Details). _Done when:_ no response exposes a stack trace.
-- [ ] **12b. Limited database user.** Flyway changes the tables with one user, and the API reads and writes data with another. _Done when:_ a test shows that the API user cannot create or drop a table, and is not a superuser.
+- [x] **12b. Limited database user.** Flyway changes the tables with one user, and the API reads and writes data with another. _Done when:_ a test shows that the API user cannot create or drop a table, and is not a superuser.
 
 Until step 14, the study endpoints use one fixed development user.
 
 ### Phase 3: Login (auth)
 
-- [ ] **13. Owner account.** BCrypt, created on first start. _Done when:_ a second start creates nothing.
+- [ ] **13. Owner account.** Sign-up page and BCrypt. _Done when:_ the page creates the account, and a second sign-up is refused, even at the same moment.
 - [ ] **14. Closed by default.** _Done when:_ every route except health and login returns 401 without a session, and the fixed development user is gone.
 - [ ] **15. Login.** JWT in a cookie. _Done when:_ tests check the cookie flags, expiry and a changed token.
 - [ ] **16. Refresh.** Rotation. _Done when:_ each refresh token works once.

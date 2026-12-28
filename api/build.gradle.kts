@@ -47,4 +47,7 @@ tasks.withType<Test> {
 	useJUnitPlatform()
 	// Safety net: a test that forgets Testcontainers fails, instead of using your real database
 	environment("SPRING_DATASOURCE_URL", "jdbc:postgresql://use-testcontainers.invalid/none")
+	environment("API_DB_PASSWORD", "test-api-password")
+	// Always the real PostgreSQL from Testcontainers, never a built-in replacement
+	environment("SPRING_TEST_DATABASE_REPLACE", "none")
 }
