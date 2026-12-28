@@ -2,7 +2,7 @@ name: athena
 
 services:
   db:
-    image: postgres:18.7
+    image: postgres:19.0
     restart: unless-stopped
     environment:
       # ":?" stops Compose with a clear error if the variable is missing
