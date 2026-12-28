@@ -10,3 +10,12 @@
   font-weight: 700;
   line-height: 1.2;
 }
+
+.intro {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.intro p {
+  color: var(--fog);
+}

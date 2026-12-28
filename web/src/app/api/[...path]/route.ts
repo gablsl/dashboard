@@ -1,3 +1,5 @@
+import { apiUrl } from "@/server/api";
+
 /**
  * Forwards /api/* to the Spring API, so the browser only talks to one origin.
  *
@@ -14,7 +16,7 @@ const UNTRUSTED = ["forwarded", "x-forwarded-for", "x-forwarded-host", "x-forwar
 
 async function forward(request: Request): Promise<Response> {
   const incoming = new URL(request.url);
-  const target = new URL(process.env.API_URL ?? "http://127.0.0.1:8080");
+  const target = new URL(apiUrl());
   // Only path and query come from the request, so it can never change the host
   target.pathname = incoming.pathname;
   target.search = incoming.search;

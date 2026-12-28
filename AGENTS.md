@@ -36,6 +36,8 @@ Update this table as the project grows.
 | Web tests      | `cd web && npm test`       |
 | Browser tests  | `cd web && npm run e2e`    |
 
+`npm run e2e` starts a separate copy of Athena and deletes it at the end. It never touches the real database.
+
 `docker compose down -v` deletes the database. Never run it without asking.
 
 ## Code

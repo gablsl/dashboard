@@ -6,28 +6,25 @@ import org.springframework.jdbc.core.simple.JdbcClient
 import org.springframework.stereotype.Component
 import java.time.ZoneId
 
-/** One fixed user until the login exists. Step 14 of the plan removes this class. */
+/**
+ * Every request belongs to the first user, until the login exists. Step 14 of the plan removes this class.
+ * On a new installation, that is a user without a login. The sign-up turns it into the owner.
+ */
 @Component
 class DevelopmentUser(private val db: JdbcClient) : CurrentUser, ApplicationRunner {
 
 	override fun run(args: ApplicationArguments) {
-		// "no-login" is not a valid BCrypt hash, so no password can ever match it
 		db.sql(
 			"""
 			insert into app_user (email, password_hash, timezone)
-			values (:email, 'no-login', 'America/Sao_Paulo') on conflict (email) do nothing
+			select 'development@localhost', :none, 'America/Sao_Paulo' where not exists (select 1 from app_user)
 			""",
-		).param("email", EMAIL).update()
+		).param("none", SetupService.NO_LOGIN).update()
 	}
 
-	override fun id(): Long =
-		db.sql("select id from app_user where email = :email").param("email", EMAIL).query(Long::class.java).single()
+	override fun id(): Long = db.sql("select min(id) from app_user").query(Long::class.java).single()
 
 	override fun timezone(): ZoneId =
-		db.sql("select timezone from app_user where email = :email").param("email", EMAIL)
+		db.sql("select timezone from app_user where id = :id").param("id", id())
 			.query(String::class.java).single().let(ZoneId::of)
-
-	private companion object {
-		const val EMAIL = "development@localhost"
-	}
 }

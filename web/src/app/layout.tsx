@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Athena",
+  title: { default: "Athena", template: "%s - Athena" },
   description: "Personal dashboard",
   robots: { index: false, follow: false },
 };

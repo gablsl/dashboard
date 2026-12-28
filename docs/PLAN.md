@@ -129,7 +129,7 @@ Until step 14, the study endpoints use one fixed development user.
 
 ### Phase 3: Login (auth)
 
-- [ ] **13. Owner account.** Sign-up page and BCrypt. _Done when:_ the page creates the account, and a second sign-up is refused, even at the same moment.
+- [x] **13. Owner account.** Sign-up page and BCrypt. _Done when:_ the page creates the account, and a second sign-up is refused, even at the same moment.
 - [ ] **14. Closed by default.** _Done when:_ every route except health and login returns 401 without a session, and the fixed development user is gone.
 - [ ] **15. Login.** JWT in a cookie. _Done when:_ tests check the cookie flags, expiry and a changed token.
 - [ ] **16. Refresh.** Rotation. _Done when:_ each refresh token works once.
