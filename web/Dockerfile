@@ -1,5 +1,5 @@
 # Stage 1: install and build
-FROM node:24.24.0-trixie-slim AS build
+FROM node:26.15.1-trixie-slim AS build
 WORKDIR /build
 ENV NEXT_TELEMETRY_DISABLED=1
 
@@ -11,7 +11,7 @@ COPY . .
 RUN npm run build
 
 # Stage 2: only the small server that Next.js created (output: "standalone")
-FROM node:24.24.0-trixie-slim
+FROM node:26.15.1-trixie-slim
 WORKDIR /app
 
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 HOSTNAME=0.0.0.0 PORT=3000
