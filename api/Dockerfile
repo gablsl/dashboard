@@ -1,5 +1,5 @@
 # Stage 1: build the jar. Nothing from this stage ships, except what stage 2 copies.
-FROM eclipse-temurin:25.0.5.1_2-jdk-noble AS build
+FROM eclipse-temurin:26.0.2.1_1-jdk-noble AS build
 WORKDIR /build
 
 # Copied first because they rarely change, so Docker can reuse this layer
@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/root/.gradle ./gradlew --no-daemon bootJar \
 	&& java -Djarmode=tools -jar app.jar extract --layers --destination layers
 
 # Stage 2: only the Java runtime and the application
-FROM eclipse-temurin:25.0.5.1_2-jre-noble
+FROM eclipse-temurin:26.0.2.1_1-jre-noble
 WORKDIR /app
 
 # Files belong to root and the process runs as "app", so it cannot change its own code
