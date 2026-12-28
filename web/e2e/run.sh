@@ -18,5 +18,5 @@ remove # a copy that an interrupted run left behind
 trap finish EXIT
 
 stack up -d --build --wait
-cd web
-npx playwright test "$@"
+# In parentheses, so the cleanup still runs from the main folder
+(cd web && npx playwright test "$@")
