@@ -9,6 +9,7 @@ import java.time.Clock
 class StudySessionService(
 	private val blocks: StudyBlockRepository,
 	private val sessions: StudySessionRepository,
+	private val courses: CourseRepository,
 	private val currentUser: CurrentUser,
 	private val clock: Clock,
 ) {
@@ -17,6 +18,7 @@ class StudySessionService(
 	fun complete(blockId: Long): StudySession {
 		val block = blocks.findByIdAndUserId(blockId, currentUser.id()) ?: throw BlockNotFound(blockId)
 		val date = completionDate(block.weekday, clock, currentUser.timezone())
-		return sessions.saveOnce(block, date, clock.instant())
+		val moduleId = block.courseId?.let(courses::findModuleInProgress)
+		return sessions.saveOnce(block, moduleId, date, clock.instant())
 	}
 }

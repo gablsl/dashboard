@@ -7,6 +7,7 @@ import java.time.LocalDate
 data class StudySession(
 	val id: Long,
 	val blockId: Long,
+	val moduleId: Long?,
 	val studyDate: LocalDate,
 	val minutes: Int,
 	val completedAt: Instant,

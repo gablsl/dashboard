@@ -25,19 +25,19 @@ class BlockDetailsTest {
 
 	@Test
 	fun `an empty activity is refused`() {
-		assertThrows<InvalidActivity> { block(activity = "   ") }
+		assertThrows<InvalidText> { block(activity = "   ") }
 	}
 
 	@Test
 	fun `an activity can have 100 characters, but not 101`() {
 		assertEquals(100, block(activity = "a".repeat(100)).activity.length)
-		assertThrows<InvalidActivity> { block(activity = "a".repeat(101)) }
+		assertThrows<InvalidText> { block(activity = "a".repeat(101)) }
 	}
 
 	@Test
 	fun `line breaks and invisible codes are refused`() {
-		assertThrows<InvalidActivity> { block(activity = "two\nlines") }
-		assertThrows<InvalidActivity> { block(activity = "zero\u0000") }
+		assertThrows<InvalidText> { block(activity = "two\nlines") }
+		assertThrows<InvalidText> { block(activity = "zero\u0000") }
 	}
 
 	private fun block(start: String = "19:00", end: String = "19:50", activity: String = "Docker") =

@@ -19,7 +19,10 @@ class BlockNotFound(blockId: Long) : StudyRuleException("Block $blockId does not
 
 class BlockEndsBeforeStart : StudyRuleException("The end time must be after the start time")
 
-class InvalidActivity(maxLength: Int) : StudyRuleException("The activity must have 1 to $maxLength characters, on one line")
+class InvalidText(field: String) :
+	StudyRuleException("The $field must have 1 to $MAX_TEXT_LENGTH characters, on one line")
+
+class CourseNotFound(courseId: Long) : StudyRuleException("Course $courseId does not exist")
 
 class BlockNotToday(weekday: DayOfWeek) :
 	StudyRuleException("This block is for ${weekday.getDisplayName(TextStyle.FULL, Locale.ENGLISH)}, not for today")

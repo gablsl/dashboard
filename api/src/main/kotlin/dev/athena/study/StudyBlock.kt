@@ -35,6 +35,9 @@ class StudyBlock(val userId: Long, details: BlockDetails) {
 	var activity: String = details.activity
 		protected set
 
+	var courseId: Long? = details.courseId
+		protected set
+
 	val minutes: Int
 		get() = Duration.between(startTime, endTime).toMinutes().toInt()
 
@@ -44,6 +47,7 @@ class StudyBlock(val userId: Long, details: BlockDetails) {
 		startTime = details.startTime
 		endTime = details.endTime
 		activity = details.activity
+		courseId = details.courseId
 	}
 }
 

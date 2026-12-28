@@ -15,8 +15,8 @@ class StudyErrorHandler {
 	fun handle(error: StudyRuleException): ProblemDetail {
 		// No "else": a new rule does not compile until someone chooses its HTTP status
 		val status = when (error) {
-			is ModuleNotFound, is BlockNotFound -> NOT_FOUND
-			is BlockEndsBeforeStart, is InvalidActivity -> BAD_REQUEST
+			is CourseNotFound, is ModuleNotFound, is BlockNotFound -> NOT_FOUND
+			is BlockEndsBeforeStart, is InvalidText -> BAD_REQUEST
 			is ModuleAlreadyStarted, is ModuleNotInProgress, is AnotherModuleInProgress, is BlockNotToday -> CONFLICT
 		}
 		return ProblemDetail.forStatusAndDetail(status, error.message.orEmpty())

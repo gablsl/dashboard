@@ -17,10 +17,11 @@ class StudySessionController(private val service: StudySessionService) {
 data class SessionResponse(
 	val id: Long,
 	val blockId: Long,
+	val moduleId: Long?,
 	val studyDate: LocalDate,
 	val minutes: Int,
 	val completedAt: Instant,
 ) {
 	constructor(session: StudySession) :
-		this(session.id, session.blockId, session.studyDate, session.minutes, session.completedAt)
+		this(session.id, session.blockId, session.moduleId, session.studyDate, session.minutes, session.completedAt)
 }

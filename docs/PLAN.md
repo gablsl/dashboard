@@ -76,7 +76,7 @@ Two ways to run it:
 | `login_attempt` | id, email, ip, succeeded, attempted_at                              | index on email + attempted_at                                                    |
 | `course`        | id, user_id, name                                                   |                                                                                  |
 | `course_module` | id, course_id, title, position, status, started_at, finished_at     | only one `IN_PROGRESS` per course (partial unique index)                         |
-| `study_block`   | id, user_id, weekday, start_time, end_time, activity                | end_time is after start_time                                                     |
+| `study_block`   | id, user_id, course_id, weekday, start_time, end_time, activity                | end_time is after start_time                                                     |
 | `study_session` | id, user_id, block_id, module_id, study_date, minutes, completed_at | block_id + study_date is unique, so a block cannot be completed twice in one day |
 
 - **Streak** is calculated from `study_session`, never stored. A stored number can become wrong.
@@ -119,6 +119,7 @@ Each step is about one 50-minute practice block (20:00 to 20:50). These are esti
 - [x] **8. Module rules.** Start and finish a module, in plain Kotlin. _Done when:_ unit tests cover valid and invalid changes.
 - [x] **9. Study blocks.** Create, list, edit and delete weekly blocks. _Done when:_ a block that ends before it starts is rejected.
 - [x] **10. Complete a session.** _Done when:_ completing the same block twice in a day creates one session.
+- [x] **10b. Courses and modules in the API.** Save them, start and finish a module, and link a block to a course. _Done when:_ a completed block saves the module in progress of its course.
 - [ ] **11. Streak.** Pure function, strict TDD. _Done when:_ tests cover no sessions, a missed weekday, weekends, today not done yet, and 23:59 against 00:01 local time.
 - [ ] **12. Errors.** Validation and one error format (Problem Details). _Done when:_ no response exposes a stack trace.
 - [ ] **12b. Limited database user.** Flyway changes the tables with one user, and the API reads and writes data with another. _Done when:_ a test shows that the API user cannot create or drop a table, and is not a superuser.
@@ -169,7 +170,7 @@ Until step 14, the study endpoints use one fixed development user.
 
 | Topic      | Assumption                                                                                             | Confirm before |
 | ---------- | ------------------------------------------------------------------------------------------------------ | -------------- |
-| Streak     | One completed block keeps the day. A weekend without study does not break it, and weekend study counts | Step 11        |
+| Streak     | **Confirmed on 2026-12-27:** one completed block keeps the day. A weekend without study does not break it, and weekend study counts. Today does not break it until it ends | Done           |
 | Study Room | **Confirmed on 2026-12-27:** the dashboard is the main study record. No connection with the game for now | Done           |
 
 ## 9. Later

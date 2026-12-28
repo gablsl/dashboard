@@ -43,8 +43,9 @@ data class BlockRequest(
 	@field:JsonFormat(pattern = "HH:mm") val startTime: LocalTime,
 	@field:JsonFormat(pattern = "HH:mm") val endTime: LocalTime,
 	val activity: String,
+	val courseId: Long? = null,
 ) {
-	fun toDetails() = BlockDetails(weekday, startTime, endTime, activity.trim())
+	fun toDetails() = BlockDetails(weekday, startTime, endTime, activity.trim(), courseId)
 }
 
 data class BlockResponse(
@@ -53,6 +54,8 @@ data class BlockResponse(
 	@field:JsonFormat(pattern = "HH:mm") val startTime: LocalTime,
 	@field:JsonFormat(pattern = "HH:mm") val endTime: LocalTime,
 	val activity: String,
+	val courseId: Long?,
 ) {
-	constructor(block: StudyBlock) : this(block.id, block.weekday, block.startTime, block.endTime, block.activity)
+	constructor(block: StudyBlock) :
+		this(block.id, block.weekday, block.startTime, block.endTime, block.activity, block.courseId)
 }
