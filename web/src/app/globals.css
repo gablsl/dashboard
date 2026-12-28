@@ -1,0 +1,36 @@
+/* Colors from docs/DESIGN.md */
+:root {
+  color-scheme: dark;
+  --night: #17212b;
+  --dusk: #1f2c38;
+  --paper: #e6e1d3;
+  --fog: #93a1ad;
+  --lamp: #e9b45b; /* only for "now" */
+  --sage: #8fbf9f; /* only for done */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+p {
+  margin: 0;
+}
+
+body {
+  background: var(--night);
+  color: var(--paper);
+  /* The typeface is chosen in step 21 */
+  font-family: system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--paper);
+  outline-offset: 3px;
+}
