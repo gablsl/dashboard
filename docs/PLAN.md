@@ -107,7 +107,7 @@ Each step is about one 50-minute practice block (20:00 to 20:50). These are esti
 ### Phase 1: Foundations (Docker)
 
 - [x] **1. Repository and database.** Git, `.gitignore`, `.env.example`, PostgreSQL in Compose with a volume. _Done when:_ `docker compose up` shows a healthy database.
-- [ ] **2. API skeleton.** `GET /api/health`, test first. _Done when:_ the test failed, then passed.
+- [x] **2. API skeleton.** `GET /api/health`, test first. _Done when:_ the test failed, then passed.
 - [ ] **3. API Dockerfile.** Multi-stage, non-root user, health check. _Done when:_ it runs healthy under 512 MB.
 - [ ] **4. Web skeleton.** A page that shows the API status through the `/api/*` proxy. _Done when:_ it shows both "online" and "offline" correctly.
 - [ ] **5. Full Compose.** Web Dockerfile, start order, ports on `127.0.0.1`. _Done when:_ a fresh clone runs with `.env` and `docker compose up`.
