@@ -12,6 +12,12 @@ import java.time.ZoneOffset.UTC
 @Repository
 class StudySessionRepository(private val db: JdbcClient) {
 
+	fun findDates(userId: Long): Set<LocalDate> =
+		db.sql("select distinct study_date from study_session where user_id = :userId")
+			.param("userId", userId)
+			.query { row, _ -> row.getObject("study_date", LocalDate::class.java) }
+			.set()
+
 	/** Saves the session once. If it already exists, returns the first one without changes. */
 	fun saveOnce(block: StudyBlock, moduleId: Long?, studyDate: LocalDate, completedAt: Instant): StudySession {
 		// PostgreSQL decides, so two requests at the same moment cannot create two sessions

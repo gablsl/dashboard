@@ -4,6 +4,7 @@ import dev.athena.auth.CurrentUser
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
 import java.time.Clock
+import java.time.LocalDate
 
 @Service
 class StudySessionService(
@@ -13,6 +14,10 @@ class StudySessionService(
 	private val currentUser: CurrentUser,
 	private val clock: Clock,
 ) {
+
+	@Transactional(readOnly = true)
+	fun streak(): Int =
+		streak(sessions.findDates(currentUser.id()), today = LocalDate.now(clock.withZone(currentUser.timezone())))
 
 	@Transactional
 	fun complete(blockId: Long): StudySession {
