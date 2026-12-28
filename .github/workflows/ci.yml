@@ -58,12 +58,19 @@ jobs:
   stack:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    defaults:
+      run:
+        # "bash" adds pipefail, so "| tee" cannot hide a failure
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - run: cp .env.example .env
-      - run: docker compose up -d --build --wait
+      # Three steps, so a failure shows which part broke
+      - run: docker compose pull db 2>&1 | tee -a stack.log
+      - run: docker compose build --progress=plain 2>&1 | tee -a stack.log
+      - run: docker compose up -d --wait 2>&1 | tee -a stack.log
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
@@ -75,5 +82,11 @@ jobs:
         working-directory: web
       - run: npm run e2e
         working-directory: web
+      # Shows the end of the log on the run's summary page. It has only fake values from .env.example.
       - if: failure()
-        run: docker compose logs --no-color
+        run: |
+          docker compose ps -a 2>&1 | tee -a stack.log
+          docker compose logs --no-color --tail 40 2>&1 | tee -a stack.log
+          text=$(tail -n 60 stack.log | tail -c 3500)
+          text=${text//'%'/'%25'}; text=${text//$'\r'/}; text=${text//$'\n'/'%0A'}
+          echo "::error title=Stack failed::$text"
