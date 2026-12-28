@@ -116,7 +116,7 @@ Each step is about one 50-minute practice block (20:00 to 20:50). These are esti
 ### Phase 2: Study logic (SOLID, TDD, SQL)
 
 - [x] **7. First migration.** `app_user`, `course` and `course_module`, tested with Testcontainers. _Done when:_ the database rejects two modules in progress in one course.
-- [ ] **8. Module rules.** Start and finish a module, in plain Kotlin. _Done when:_ unit tests cover valid and invalid changes.
+- [x] **8. Module rules.** Start and finish a module, in plain Kotlin. _Done when:_ unit tests cover valid and invalid changes.
 - [ ] **9. Study blocks.** Create, list, edit and delete weekly blocks. _Done when:_ a block that ends before it starts is rejected.
 - [ ] **10. Complete a session.** _Done when:_ completing the same block twice in a day creates one session.
 - [ ] **11. Streak.** Pure function, strict TDD. _Done when:_ tests cover no sessions, a missed weekday, weekends, today not done yet, and 23:59 against 00:01 local time.
